@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* This replaces @tailwind base, components, and utilities */
+@import "tailwindcss";
+
+/* This replaces your tailwind.config.js */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-oceanic: #E0F7FA;
+  --color-deepOcean: #0077BE;
+  --color-peach: #FFDAB9;
+  --color-coral: #FF7F50;
+  --color-lavender: #E6E6FA;
+
+  --animate-blob: blob 10s infinite;
+  --animate-wave: wave 3s ease-in-out infinite;
+
+  @keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+  }
+  @keyframes wave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-oceanic text-slate-800 antialiased overflow-x-hidden selection:bg-coral selection:text-white;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism Utility */
+  .glass {
+    @apply bg-white/30 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.1)];
+  }
+}
